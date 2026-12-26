@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rbi-hub-v6-cache';
+const CACHE_NAME = 'rbi-hub-v7-cache';
 const CORE_ASSETS = [
   './',
   './index.html',
