@@ -106,6 +106,7 @@ button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
   <a href="rbi-notes.html">RBI Notes</a>
   <a href="newspaper.html">Newspaper</a>
 </nav>
+<script src="sync.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const CFG_KEY='rbiHubV3Cfg',RBI_KEY='rbiNotesV4',NP_KEY='rbiNotes',FILE='rbi-hub-v3-data.json';
@@ -125,13 +126,13 @@ $('pull').onclick=async()=>{
   const c=getCfg();if(!c.token||!c.gistId){$('st').textContent='Add PAT & Gist ID first.';return;}
   $('st').textContent='Pulling…';
   try{
-    const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(c.gistId)}`,{headers:{Authorization:`Bearer ${c.token}`,Accept:'application/vnd.github+json'}});
+    const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(c.gistId)}`,{cache:'no-store',headers:{Authorization:`Bearer ${c.token}`,Accept:'application/vnd.github+json'}});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();const raw=j.files?.[FILE]?.content;if(!raw)throw new Error('Missing '+FILE);
     const p=JSON.parse(raw);
     if(Array.isArray(p.rbi))localStorage.setItem(RBI_KEY,JSON.stringify(p.rbi));
     if(Array.isArray(p.newspaper))localStorage.setItem(NP_KEY,JSON.stringify(p.newspaper));
-    c.lastSync=new Date().toISOString();localStorage.setItem(CFG_KEY,JSON.stringify(c));
+    c.lastSync=new Date().toISOString();c.snap=syncSnapshot();localStorage.setItem(CFG_KEY,JSON.stringify(c));
     refresh();$('st').textContent='Pulled at '+new Date(c.lastSync).toLocaleTimeString();
   }catch(e){$('st').textContent='Pull error: '+e.message;}
 };
@@ -147,7 +148,7 @@ $('push').onclick=async()=>{
       body:JSON.stringify({description:'RBI Prep Hub v5 Notes',public:false,files:{[FILE]:{content:JSON.stringify(payload,null,2)}}})
     });
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();c.gistId=j.id;c.lastSync=new Date().toISOString();localStorage.setItem(CFG_KEY,JSON.stringify(c));
+    const j=await r.json();c.gistId=j.id;c.lastSync=new Date().toISOString();c.snap=syncSnapshot();localStorage.setItem(CFG_KEY,JSON.stringify(c));
     refresh();$('st').textContent='Pushed to Gist '+j.id.slice(0,8)+'…';
   }catch(e){$('st').textContent='Push error: '+e.message;}
 };

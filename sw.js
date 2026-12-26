@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rbi-hub-v7-cache';
+const CACHE_NAME = 'rbi-hub-v8-cache';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon.svg',
+  './sync.js',
   './icon-maskable-512.png'
 ];
 

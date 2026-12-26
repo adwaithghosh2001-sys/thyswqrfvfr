@@ -129,6 +129,7 @@ article{border-radius:14px}
   <a href="rbi-notes.html"><span>RBI Notes</span></a>
   <a href="newspaper.html" class="active"><span>Newspaper</span></a>
 </nav>
+<script src="sync.js"></script>
 <script>
 const $=i=>document.getElementById(i),F=['date','paper','head','what','why','impact','way','facts'],KEY='rbiNotes',RBI_KEY='rbiNotesV4',SYNC_KEY='rbiHubV3Cfg',GIST_FILE='rbi-hub-v3-data.json';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -165,12 +166,12 @@ $('pull-gist').onclick=async()=>{
  if(!s.token||!s.gistId){$('status').textContent='Configure GitHub PAT & Gist ID on the Home page first.';return}
  $('status').textContent='Pulling from Gist…';
  try{
-  const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json'}});
+  const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{cache:'no-store',headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json'}});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const payload=JSON.parse((await r.json()).files?.[GIST_FILE]?.content||'{}');
   if(Array.isArray(payload.newspaper)){await store(payload.newspaper)}
   if(Array.isArray(payload.rbi))localStorage.setItem(RBI_KEY,JSON.stringify(payload.rbi));
-  s.lastSync=new Date().toISOString();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
+  s.lastSync=new Date().toISOString();s.snap=syncSnapshot();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
   $('status').textContent='Pulled from Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';draw();
  }catch(e){$('status').textContent='Pull failed: '+e.message}
 };
@@ -187,7 +188,7 @@ $('push-gist').onclick=async()=>{
    body:JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify(payload,null,2)}}})
   });
   if(!r.ok)throw new Error('HTTP '+r.status);
-  s.lastSync=new Date().toISOString();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
+  s.lastSync=new Date().toISOString();s.snap=syncSnapshot();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
   $('status').textContent='Pushed to Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';
  }catch(e){$('status').textContent='Push failed: '+e.message}
 };
