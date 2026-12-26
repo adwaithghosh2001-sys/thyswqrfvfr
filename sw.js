@@ -1,17 +1,17 @@
-const CACHE_NAME = 'rbi-prep-hub-pwa-v1';
-const ASSETS = [
+const CACHE_NAME = 'rbi-hub-v3-cache';
+const CORE_ASSETS = [
   './',
   './index.html',
   './rbi-notes.html',
   './newspaper.html',
   './manifest.webmanifest',
-  './icon-192.svg',
-  './icon-512.svg'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(c => c.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
@@ -27,17 +27,16 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-
   event.respondWith(
     caches.match(event.request).then(cached => {
-      const networkFetch = fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+      const network = fetch(event.request).then(res => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
         }
-        return response;
+        return res;
       }).catch(() => cached);
-      return cached || networkFetch;
+      return cached || network;
     })
   );
 });
