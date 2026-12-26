@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RBI Website Notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RBI Prep Hub">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f5fb;--card:#fff;--ink:#17262b;--muted:#5a6872;
+  --line:#dcdfee;--green:#4f46e5;--mint:#0d9488;--amber:#b45309;--rose:#be123c;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0f1220;--card:#1a1e31;--ink:#e4ecea;--muted:#9aa6b2;
+    --line:#303654;--green:#a5b4fc;--mint:#5eead4;--amber:#fbbf24;--rose:#fb7185;
+  }
+}
+
+/* Native-feeling PWA app shell */
+html,body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+.pwa-appbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.pwa-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--green)}
+.pwa-dot{width:10px;height:10px;border-radius:999px;background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.pwa-install{padding:6px 12px;border-radius:999px;font-size:12.5px;background:var(--green);border-color:var(--green);color:var(--card)}
+.pwa-install[hidden]{display:none}
+.pwa-bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--card) 95%,transparent);
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+.pwa-bnav a{
+  text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;
+}
+.pwa-bnav a.active{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+body{padding-bottom:76px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px 22px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top a{color:var(--green);text-decoration:none;font-weight:700;font-size:14px}
+h1{font:800 30px/1.2 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:0;color:var(--green)}
+.cols{display:grid;grid-template-columns:minmax(310px,390px) 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+input,textarea,form select{width:100%;margin-bottom:8px}
+button{cursor:pointer;font-weight:600}
+button.p{background:var(--green);border-color:var(--green);color:var(--card)}
+button.ok{background:var(--mint);border-color:var(--mint);color:#062825}
+button.small{font-size:12.5px;padding:4px 10px}
+:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+#f{background:var(--card);padding:18px;border-radius:16px;border:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13.5px}
+.tab.active{background:var(--green);border-color:var(--green);color:var(--card)}
+h2{font:700 20px Inter,"Segoe UI",system-ui,sans-serif;margin:0 0 10px}
+article{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:14px 18px;margin-bottom:12px;overflow-wrap:anywhere}
+article.to-read{border-left-color:var(--amber)}
+article.skimmed{border-left-color:var(--green)}
+article.studied{border-left-color:var(--mint)}
+article h3{font:700 18px Inter,"Segoe UI",system-ui,sans-serif;margin:4px 0 6px}
+article p{margin:4px 0;white-space:pre-wrap;font-size:14.5px}
+article small{opacity:.8}
+article .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);margin-right:4px}
+.pill.to-read{color:var(--amber);border-color:var(--amber)}
+.pill.skimmed{color:var(--green);border-color:var(--green)}
+.pill.studied{color:var(--mint);border-color:var(--mint)}
+.sync-bar{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--muted)}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#17262b;--line:#ccc;--green:#4f46e5;--mint:#0d9488;--amber:#b45309}
+  form,.bar,.tabs,.actions,.sync-bar,.top a{display:none!important}
+  .cols{display:block}
+  article{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="pwa-appbar">
+  <div class="pwa-brand"><span class="pwa-dot"></span><span>RBI Notes & Queue</span></div>
+  <button id="pwa-install-btn" class="pwa-install" type="button" hidden>Install App</button>
+</header>
+<main>
+  <div class="top">
+    <div>
+      <a href="index.html">← Back to RBI Prep Hub</a>
+      <h1>RBI Website Notes</h1>
+    </div>
+    <div class="bar" style="margin:0">
+      <button id="pull-btn" class="small">Pull Gist</button>
+      <button id="push-btn" class="small p">Push Gist</button>
+      <button id="export-btn" class="small">Export JSON</button>
+      <button id="import-btn" class="small">Import JSON</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+    </div>
+  </div>
+
+  <div class="cols">
+    <form id="f">
+      <div class="row2">
+        <input type="date" id="date" required title="Release / Logged Date">
+        <select id="status" title="Reading status">
+          <option value="To Read">To Read (Stub / Queue)</option>
+          <option value="Skimmed">Skimmed</option>
+          <option value="Studied">Studied</option>
+        </select>
+      </div>
+      <div class="row2">
+        <select id="docType" title="Document type">
+          <option>Speech</option>
+          <option>Press Release</option>
+          <option>Bulletin Article</option>
+          <option>Master Circular</option>
+          <option>Report / FSR / MPR</option>
+          <option>Circular / Direction</option>
+        </select>
+        <input id="revisit" type="date" title="Optional target revisit date">
+      </div>
+      <input id="title" placeholder="Title (e.g., Master Circular on Prudential Norms)" required>
+      <input id="link" type="url" placeholder="RBI URL (optional)">
+      <textarea id="summary" rows="3" placeholder="Quick summary / core thesis (save as 'To Read' in 30 sec if busy)"></textarea>
+      <textarea id="changes" rows="3" placeholder="Key points / what changed vs. old rules"></textarea>
+      <textarea id="facts" rows="2" placeholder="Data anchors, committee/report names, ratios"></textarea>
+      <textarea id="examAngle" rows="2" placeholder="Essay / Precis / ESI-FM exam angle"></textarea>
+      <div class="bar" style="margin-bottom:0">
+        <button type="button" id="bul" class="small">• Bullet</button>
+        <button class="p" id="save" type="submit">Save RBI Note</button>
+        <button type="button" id="cancel-edit" class="small" hidden>Cancel</button>
+        <span id="msg" role="status" style="font-size:13px;color:var(--muted)"></span>
+      </div>
+    </form>
+
+    <section>
+      <div class="tabs">
+        <button class="tab active" data-view="queue">Reading Queue (<span id="q-count">0</span>)</button>
+        <button class="tab" data-view="week">By Week</button>
+        <button class="tab" data-view="all">All Notes</button>
+      </div>
+
+      <div class="bar">
+        <label id="week-wrap" style="display:none;align-items:center;gap:6px;font-size:13.5px">
+          Week of <input type="date" id="week" style="width:auto;margin:0;padding:6px 8px">
+        </label>
+        <input id="search" placeholder="Search title, summary, facts…" style="flex:1;min-width:170px;margin:0;padding:7px 10px">
+        <select id="typeFilter" style="width:auto;margin:0;padding:7px 10px">
+          <option value="">All types</option>
+          <option>Speech</option>
+          <option>Press Release</option>
+          <option>Bulletin Article</option>
+          <option>Master Circular</option>
+          <option>Report / FSR / MPR</option>
+          <option>Circular / Direction</option>
+        </select>
+        <button id="pdf" class="small">Print / PDF</button>
+      </div>
+
+      <h2 id="view-heading">Reading Queue</h2>
+      <div id="list"></div>
+    </section>
+  </div>
+
+  <div class="sync-bar">
+    <span id="sync-status">Stored locally in this browser. Configure Secret Gist sync on the Home page.</span>
+  </div>
+</main>
+<nav class="pwa-bnav" aria-label="Primary">
+  <a href="index.html"><span>Hub</span></a>
+  <a href="rbi-notes.html" class="active"><span>RBI Notes</span></a>
+  <a href="newspaper.html"><span>Newspaper</span></a>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const RBI_KEY='rbiWebsiteNotes',NP_KEY='rbiNotes',SYNC_KEY='rbiHubSync',GIST_FILE='rbi-prep-notes.json';
+const FIELDS=['date','status','docType','revisit','title','link','summary','changes','facts','examAngle'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+const MAP={
+  'ESI: Growth & macro':'gdp|gva|growth|national income|sustainab|climate',
+  'ESI: Inflation & monetary policy':'inflation|cpi|wpi|repo|mpc|monetary|liquidity',
+  'ESI: Fiscal & external':'fiscal|budget|deficit|debt|export|import|bop|forex|rupee',
+  'FM: Banking & regulation':'rbi|sebi|bank|nbfc|master circular|prudential|basel|crar|npa',
+  'FM: Markets & fintech':'bond|g-sec|money market|fintech|upi|cbdc|digital|cyber',
+  'FM: Governance & risk':'governance|risk|ombudsman|consumer|ethics|compliance'
+};
+const tagsFor=n=>{
+  const txt=[n.title,n.summary,n.changes,n.facts,n.examAngle].join(' ').toLowerCase();
+  return Object.keys(MAP).filter(k=>new RegExp('\\b('+MAP[k]+')','i').test(txt));
+};
+
+let notes=loadNotes(),editId=null,activeView='queue';
+function loadNotes(){try{return JSON.parse(localStorage.getItem(RBI_KEY))||[]}catch{return[]}}
+function saveNotes(next){notes=next;localStorage.setItem(RBI_KEY,JSON.stringify(notes))}
+function loadSync(){try{return JSON.parse(localStorage.getItem(SYNC_KEY))||{}}catch{return{}}}
+
+function statusClass(s){
+  if(s==='Studied')return'studied';
+  if(s==='Skimmed')return'skimmed';
+  return'to-read';
+}
+
+function draw(){
+  const qCount=notes.filter(n=>n.status==='To Read'||n.status==='Skimmed').length;
+  $('q-count').textContent=qCount;
+  $('week-wrap').style.display=activeView==='week'?'inline-flex':'none';
+
+  const q=($('search').value||'').trim().toLowerCase();
+  const tf=$('typeFilter').value;
+  let items=notes.slice();
+
+  if(activeView==='queue'){
+    $('view-heading').textContent='Reading Queue (To Read & Skimmed)';
+    items=items.filter(n=>n.status==='To Read'||n.status==='Skimmed');
+    items.sort((a,b)=>{
+      const ra=a.revisit||'9999-12-31',rb=b.revisit||'9999-12-31';
+      return ra.localeCompare(rb)||a.date.localeCompare(b.date);
+    });
+  }else if(activeView==='week'){
+    const d=new Date(($('week').value||iso(new Date()))+'T00:00');
+    d.setDate(d.getDate()-(d.getDay()+6)%7);const a=iso(d);d.setDate(d.getDate()+6);const b=iso(d);
+    $('view-heading').textContent=nice(a)+' to '+nice(b);
+    items=items.filter(n=>n.date>=a&&n.date<=b).sort((x,y)=>y.date.localeCompare(x.date));
+  }else{
+    $('view-heading').textContent='All RBI Website Notes';
+    items.sort((x,y)=>y.date.localeCompare(x.date));
+  }
+
+  if(tf)items=items.filter(n=>n.docType===tf);
+  if(q)items=items.filter(n=>[n.title,n.summary,n.changes,n.facts,n.examAngle,n.docType].join(' ').toLowerCase().includes(q));
+
+  const list=$('list');list.textContent='';
+  if(!items.length){
+    const p=document.createElement('p');
+    p.style.color='var(--muted)';
+    p.textContent=activeView==='queue'
+      ?'Reading queue is clear! Log a Master Circular or Speech as "To Read" whenever you are short on time.'
+      :'No matching notes found.';
+    list.append(p);
+    return;
+  }
+
+  for(const n of items){
+    const art=document.createElement('article');
+    art.className=statusClass(n.status);
+    const meta=document.createElement('div');
+    const st=document.createElement('span');
+    st.className='pill '+statusClass(n.status);st.textContent=n.status;
+    const dt=document.createElement('span');
+    dt.className='pill';dt.textContent=n.docType;
+    meta.append(st,dt);
+    const sm=document.createElement('small');
+    sm.textContent=nice(n.date)+(n.revisit?' • Revisit: '+nice(n.revisit):'');
+    meta.append(sm);
+    art.append(meta);
+
+    const h=document.createElement('h3');h.textContent=n.title;art.append(h);
+    if(n.link){
+      const a=document.createElement('a');a.href=n.link;a.target='_blank';a.rel='noopener';
+      a.textContent='Open RBI source ↗';a.style.cssText='font-size:13px;color:var(--green)';
+      art.append(a);
+    }
+    [['Summary','summary'],['Key points / changes','changes'],['Data anchors','facts'],['Exam angle','examAngle']].forEach(([lbl,k])=>{
+      if(!n[k])return;
+      const p=document.createElement('p');
+      const b=document.createElement('strong');b.textContent=lbl+': ';
+      p.append(b,document.createTextNode(n[k]));
+      art.append(p);
+    });
+    const t=tagsFor(n);
+    if(t.length){
+      const p=document.createElement('p');p.style.fontSize='13px';p.style.color='var(--muted)';
+      p.textContent='Syllabus: '+t.join('; ');
+      art.append(p);
+    }
+
+    const acts=document.createElement('div');acts.className='actions';
+    if(n.status!=='Studied'){
+      const done=document.createElement('button');done.className='small ok';done.textContent='Mark Studied';
+      done.onclick=()=>{
+        saveNotes(notes.map(x=>x.id===n.id?{...x,status:'Studied',updatedAt:new Date().toISOString()}:x));
+        $('msg').textContent='Marked Studied';draw();
+      };
+      acts.append(done);
+    }
+    const ed=document.createElement('button');ed.className='small';ed.textContent='Edit';
+    ed.onclick=()=>{
+      editId=n.id;
+      FIELDS.forEach(k=>$(k).value=n[k]||'');
+      $('save').textContent='Update Note';
+      $('cancel-edit').hidden=false;
+      $('title').focus();
+    };
+    acts.append(ed);
+
+    const del=document.createElement('button');del.className='small';del.textContent='Delete';
+    del.onclick=()=>{
+      if(del.textContent==='Delete'){del.textContent='Confirm delete?';return}
+      saveNotes(notes.filter(x=>x.id!==n.id));
+      if(editId===n.id)resetForm();
+      draw();
+    };
+    acts.append(del);
+    art.append(acts);
+    list.append(art);
+  }
+}
+
+function resetForm(){
+  editId=null;
+  ['revisit','title','link','summary','changes','facts','examAngle'].forEach(k=>$(k).value='');
+  $('status').value='To Read';
+  $('save').textContent='Save RBI Note';
+  $('cancel-edit').hidden=true;
+}
+
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const item={id:editId||String(Date.now()),updatedAt:new Date().toISOString()};
+  FIELDS.forEach(k=>item[k]=$(k).value.trim());
+  const next=[...notes.filter(x=>x.id!==item.id),item];
+  saveNotes(next);
+  $('msg').textContent=editId?'Updated':'Saved';
+  resetForm();
+  draw();
+};
+$('cancel-edit').onclick=resetForm;
+
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeView=btn.dataset.view;
+    draw();
+  };
+});
+$('week').onchange=draw;
+$('search').oninput=draw;
+$('typeFilter').onchange=draw;
+$('pdf').onclick=()=>print();
+
+let lastArea=$('summary');
+document.querySelectorAll('#f textarea').forEach(t=>{t.onfocus=()=>lastArea=t});
+$('bul').onclick=()=>{
+  const i=lastArea.selectionStart,a=i?lastArea.value.lastIndexOf('\n',i-1)+1:0;
+  if(!lastArea.value.startsWith('• ',a)){lastArea.setRangeText('• ',a,a,'preserve');lastArea.setSelectionRange(i+2,i+2)}
+  lastArea.focus();
+};
+
+$('export-btn').onclick=()=>{
+  const l=document.createElement('a');
+  l.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));
+  l.download='rbi-website-notes-'+iso(new Date())+'.json';
+  l.click();
+};
+$('import-btn').onclick=()=>$('import-file').click();
+$('import-file').onchange=async e=>{
+  try{
+    const inc=JSON.parse(await e.target.files[0].text()).filter(n=>n.id&&n.title&&n.date);
+    const map=new Map([...notes,...inc].map(n=>[n.id,n]));
+    saveNotes([...map.values()]);
+    $('sync-status').textContent='Imported '+inc.length+' notes.';
+    draw();
+  }catch{$('sync-status').textContent='Invalid JSON file.'}
+  e.target.value='';
+};
+
+async function pullGist(){
+  const s=loadSync();
+  if(!s.token||!s.gistId){$('sync-status').textContent='Configure GitHub PAT & Gist ID on the Home page first.';return}
+  $('sync-status').textContent='Pulling from Gist…';
+  try{
+    const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{
+      headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json'}
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    const payload=JSON.parse(data.files?.[GIST_FILE]?.content||'{}');
+    if(Array.isArray(payload.rbi))saveNotes(payload.rbi);
+    if(Array.isArray(payload.newspaper))localStorage.setItem(NP_KEY,JSON.stringify(payload.newspaper));
+    s.lastSync=new Date().toISOString();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
+    $('sync-status').textContent='Pulled from Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';
+    draw();
+  }catch(e){$('sync-status').textContent='Pull failed: '+e.message}
+}
+
+async function pushGist(){
+  const s=loadSync();
+  if(!s.token||!s.gistId){$('sync-status').textContent='Configure GitHub PAT & Gist ID on the Home page first.';return}
+  $('sync-status').textContent='Pushing to Gist…';
+  try{
+    let np=[];try{np=JSON.parse(localStorage.getItem(NP_KEY))||[]}catch{}
+    const payload={updatedAt:new Date().toISOString(),newspaper:np,rbi:notes};
+    const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{
+      method:'PATCH',
+      headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify(payload,null,2)}}})
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    s.lastSync=new Date().toISOString();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
+    $('sync-status').textContent='Pushed to Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';
+  }catch(e){$('sync-status').textContent='Push failed: '+e.message}
+}
+$('pull-btn').onclick=pullGist;
+$('push-btn').onclick=pushGist;
+
+$('date').value=$('week').value=iso(new Date());
+draw();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+  let deferredPrompt=null;
+  const btn=document.getElementById('pwa-install-btn');
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    if(btn)btn.hidden=false;
+  });
+  if(btn){
+    btn.addEventListener('click',async()=>{
+      if(!deferredPrompt)return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice.catch(()=>{});
+      deferredPrompt=null;
+      btn.hidden=true;
+    });
+  }
+})();
+</script>
+</body>
+</html>

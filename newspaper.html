@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Newspaper Notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RBI Prep Hub">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--card:#fff;--ink:#17262b;--line:#c5d1cf;--green:#10574f;--mint:#b4530a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12191b;--card:#1b2427;--ink:#e4ecea;--line:#35454a;--green:#5fbfae;--mint:#f0a25c}}
+
+/* Native-feeling PWA app shell */
+html,body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+.pwa-appbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.pwa-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--green)}
+.pwa-dot{width:10px;height:10px;border-radius:999px;background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.pwa-install{padding:6px 12px;border-radius:999px;font-size:12.5px;background:var(--green);border-color:var(--green);color:var(--card)}
+.pwa-install[hidden]{display:none}
+.pwa-bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--card) 95%,transparent);
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+.pwa-bnav a{
+  text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;
+}
+.pwa-bnav a.active{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+body{padding-bottom:76px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.top a{color:var(--green);text-decoration:none;font-weight:700;font-size:14px}
+h1{font:700 34px Georgia,serif;margin:0 0 16px;border-bottom:4px double var(--green);padding-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:start}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+input,textarea,form select{width:100%;margin-bottom:8px}
+button{cursor:pointer}
+.p{background:var(--green);border-color:var(--green);color:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+h2{font:700 22px Georgia,serif;margin:0 0 10px}
+article{background:var(--card);border-left:5px solid var(--green);padding:14px 18px;margin-bottom:12px;overflow-wrap:anywhere}
+article.Mint{border-color:var(--mint)}
+article h3{font:700 19px Georgia,serif;margin:2px 0 6px}
+article p{margin:4px 0;white-space:pre-wrap}
+article small{opacity:.75}
+article button{font-size:13px;padding:3px 10px;margin:6px 6px 0 0}
+@media print{
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#17262b;--line:#ccc;--green:#10574f;--mint:#b4530a}
+@page{margin:16mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+form,.bar,article button,#msg,.top a{display:none!important}
+main{padding:0;max-width:none}.cols{display:block}
+article{break-inside:avoid;border:1px solid var(--line);border-left:5px solid var(--green)}
+article.Mint{border-left-color:var(--mint)}
+}
+
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+:root{--bg:#f4f5fb;--line:#dcdfee;--green:#4f46e5;--mint:#0d9488}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#1a1e31;--line:#303654;--green:#a5b4fc;--mint:#5eead4}}
+h1{font:800 32px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;border:0;color:var(--green)}
+h2,article h3{font-family:"Segoe UI",system-ui,sans-serif}
+input,textarea,select,button{border-radius:10px}
+:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+#f{background:var(--card);padding:18px;border-radius:16px;border:1px solid var(--line)}
+article{border-radius:14px}
+#file-bar{justify-content:center;align-items:center;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#17262b;--line:#ccc;--green:#4f46e5;--mint:#0d9488}#file-bar{display:none}}
+</style>
+<header class="pwa-appbar">
+  <div class="pwa-brand"><span class="pwa-dot"></span><span>Newspaper Notes</span></div>
+  <button id="pwa-install-btn" class="pwa-install" type="button" hidden>Install App</button>
+</header>
+<main>
+<div class="top">
+  <a href="index.html">← Back to RBI Prep Hub</a>
+  <div class="bar" style="margin:0">
+    <button id="pull-gist" type="button">Pull Gist</button>
+    <button id="push-gist" type="button" class="p">Push Gist</button>
+  </div>
+</div>
+<h1>Daily Newspaper Notes</h1>
+<div class="cols">
+<form id="f">
+<input type="date" id="date" required>
+<select id="paper"><option>The Hindu</option><option>Mint</option><option value="+">+ Add another newspaper</option></select>
+<input id="head" placeholder="Headline" required>
+<textarea id="what" rows="3" placeholder="What happened? (or the MCQ fact)"></textarea>
+<textarea id="why" rows="3" placeholder="Why does it matter?"></textarea>
+<textarea id="impact" rows="3" placeholder="Impact: who gains, who loses?"></textarea>
+<textarea id="way" rows="3" placeholder="Way forward"></textarea>
+<textarea id="facts" rows="3" placeholder="Facts and figures"></textarea>
+<button type="button" id="bul">• Bullet</button>
+<button type="button" id="gram">Check grammar</button>
+<button class="p" id="save">Save note</button> <span id="msg" role="status"></span>
+<div id="errors" aria-live="polite"></div>
+</form>
+<section>
+<div class="bar">
+<label>Week of <input type="date" id="week" style="width:auto;margin:0"></label>
+<button class="p" id="pdf">Export week as PDF</button>
+<button id="backup">Back up</button>
+<button id="restore">Restore</button>
+<input type="file" id="file" accept=".json" hidden>
+</div>
+<h2 id="range"></h2>
+<div id="list"></div>
+</section>
+</div>
+<div class="bar" id="file-bar"><button class="p" id="open">Open my notes file</button><button id="create">Create notes file (first time)</button><span id="status">Saving in browser storage (phone-safe). Optional: link a PC JSON file or use Push/Pull Gist above.</span></div>
+</main>
+<nav class="pwa-bnav" aria-label="Primary">
+  <a href="index.html"><span>Hub</span></a>
+  <a href="rbi-notes.html"><span>RBI Notes</span></a>
+  <a href="newspaper.html" class="active"><span>Newspaper</span></a>
+</nav>
+<script>
+const $=i=>document.getElementById(i),F=['date','paper','head','what','why','impact','way','facts'],KEY='rbiNotes',RBI_KEY='rbiWebsiteNotes',SYNC_KEY='rbiHubSync',GIST_FILE='rbi-prep-notes.json';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+let notes=[],edit=null,handle=null;
+try{notes=JSON.parse(localStorage.getItem(KEY))||[]}catch{notes=[]}
+
+async function store(next){
+ notes=next;
+ localStorage.setItem(KEY,JSON.stringify(next));
+ if(!handle){$('msg').textContent='Saved in browser';return true}
+ try{const w=await handle.createWritable();await w.write(JSON.stringify(next));await w.close();$('msg').textContent='Saved to file & browser';return true}
+ catch(e){$('msg').textContent='Saved in browser (file write failed).';return true}
+}
+async function connect(isNew){
+ if(!window.showSaveFilePicker){$('status').textContent='File linking is PC Chrome/Edge only — using browser storage + Gist sync.';return}
+ const types=[{description:'Notes',accept:{'application/json':['.json']}}];
+ try{
+  const h=isNew?await showSaveFilePicker({suggestedName:'my-newspaper-notes.json',types}):(await showOpenFilePicker({types}))[0];
+  let data;
+  if(isNew){try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){data=[]}}
+  else{data=JSON.parse(await(await h.getFile()).text());if(!Array.isArray(data))throw new Error('bad')}
+  handle=h;
+  await store(data);
+  reset();$('status').textContent='Using '+h.name;draw();
+ }catch(e){if(e.name!=='AbortError')$('status').textContent='Could not open that file.'}
+}
+$('open').onclick=()=>connect(false);
+$('create').onclick=()=>connect(true);
+
+function loadSync(){try{return JSON.parse(localStorage.getItem(SYNC_KEY))||{}}catch{return{}}}
+$('pull-gist').onclick=async()=>{
+ const s=loadSync();
+ if(!s.token||!s.gistId){$('status').textContent='Configure GitHub PAT & Gist ID on the Home page first.';return}
+ $('status').textContent='Pulling from Gist…';
+ try{
+  const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const payload=JSON.parse((await r.json()).files?.[GIST_FILE]?.content||'{}');
+  if(Array.isArray(payload.newspaper)){await store(payload.newspaper)}
+  if(Array.isArray(payload.rbi))localStorage.setItem(RBI_KEY,JSON.stringify(payload.rbi));
+  s.lastSync=new Date().toISOString();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
+  $('status').textContent='Pulled from Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';draw();
+ }catch(e){$('status').textContent='Pull failed: '+e.message}
+};
+$('push-gist').onclick=async()=>{
+ const s=loadSync();
+ if(!s.token||!s.gistId){$('status').textContent='Configure GitHub PAT & Gist ID on the Home page first.';return}
+ $('status').textContent='Pushing to Gist…';
+ try{
+  let rbi=[];try{rbi=JSON.parse(localStorage.getItem(RBI_KEY))||[]}catch{}
+  const payload={updatedAt:new Date().toISOString(),newspaper:notes,rbi};
+  const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{
+   method:'PATCH',
+   headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+   body:JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify(payload,null,2)}}})
+  });
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  s.lastSync=new Date().toISOString();localStorage.setItem(SYNC_KEY,JSON.stringify(s));
+  $('status').textContent='Pushed to Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';
+ }catch(e){$('status').textContent='Push failed: '+e.message}
+};
+
+const MAP={
+'ESI: Growth and development':'gdp|gva|growth|national income|per capita|sustainab|climate|environment',
+'ESI: Inflation and monetary policy':'inflation|cpi|wpi|repo|mpc|monetary|liquidity',
+'ESI: Fiscal policy and Budget':'fiscal|budget|deficit|public debt|tax|gst',
+'ESI: Poverty and employment':'poverty|unemployment|employment|jobs|labour|skill',
+'ESI: Globalisation and trade':'export|import|balance of payments|current account|trade|imf|world bank|wto|forex',
+'ESI: Social issues':'gender|health|education|urbani|migration|demograph|social justice',
+'FM: Financial system and regulators':'rbi|sebi|irdai|pfrda|bank|banks|nbfc|financial inclusion',
+'FM: Financial markets':'bond|equity|stock|g-sec|money market|forex|rupee',
+'FM: Risk and derivatives':'risk|derivative|npa|capital adequacy|crar|basel|default',
+'FM: Fintech and digital':'fintech|upi|digital|cbdc|cyber',
+'FM: Management and ethics':'leadership|motivation|corporate governance|ethics|management'};
+const text=n=>['head','what','why','impact','way','facts'].map(k=>n[k]||'').join(' ').toLowerCase();
+const topics=n=>Object.keys(MAP).filter(t=>new RegExp('\\b('+MAP[t]+')','i').test(text(n)));
+const STOP=new Set('about after also been from have higher lower india indian into more news over said than that their them they this what when where which will with would government policy rate year percent crore bank banks could should impact growth'.split(' '));
+const words=n=>new Set((text(n).match(/[a-z][a-z-]{2,}/g)||[]).filter(w=>!STOP.has(w)&&(w.length>3||['gdp','rbi','cpi','mpc','upi','gst','npa'].includes(w))));
+function related(n){const a=words(n);return notes.filter(x=>x.id!==n.id).map(x=>({x,c:[...words(x)].filter(w=>a.has(w))})).filter(r=>r.c.length>1).sort((p,q)=>q.c.length-p.c.length).slice(0,3)}
+function addPaper(name){
+ const p=$('paper');
+ if(![...p.options].some(o=>o.value===name))p.add(new Option(name,name),p.options[p.options.length-1]);
+}
+let lastPaper='The Hindu';
+$('paper').onfocus=()=>{if($('paper').value!=='+')lastPaper=$('paper').value};
+$('paper').onchange=()=>{
+ if($('paper').value!=='+'){lastPaper=$('paper').value;return}
+ const name=(prompt('Newspaper name')||'').trim();
+ if(name&&name!=='+'){addPaper(name);lastPaper=name}
+ $('paper').value=lastPaper;
+};
+function draw(){
+ notes.forEach(n=>addPaper(n.paper));
+ const d=new Date(($('week').value||iso(new Date()))+'T00:00');
+ d.setDate(d.getDate()-(d.getDay()+6)%7);const a=iso(d);d.setDate(d.getDate()+6);const b=iso(d);
+ $('range').textContent=nice(a)+' to '+nice(b);
+ const list=$('list');list.textContent='';
+ const week=notes.filter(n=>n.date>=a&&n.date<=b).sort((x,y)=>x.date.localeCompare(y.date)||x.paper.localeCompare(y.paper));
+ if(!week.length)list.textContent='No notes for this week yet. Add one using the form.';
+ for(const n of week){
+  const c=document.createElement('article');c.className=n.paper==='Mint'?'Mint':'';
+  const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;c.append(e);return e};
+  add('small',nice(n.date)+', '+n.paper);add('h3',n.head);
+  [['What','what'],['Why','why'],['Impact','impact'],['Way forward','way'],['Facts and figures','facts']].forEach(([l,k])=>{if(n[k]){const h=add('p',l+':');h.style.fontWeight='600';
+   n[k].split('\n').forEach(t=>{const d=add('div',t);d.style.whiteSpace='pre-wrap';if(t.startsWith('• '))d.style.cssText+=';padding-left:1.1em;text-indent:-1.1em'})}});
+  const t=topics(n);add('p','Syllabus: '+(t.length?t.join('; '):'no match yet')).style.fontWeight='600';
+  c.id='n'+n.id;
+  related(n).forEach(r=>{const l=add('button','Related: '+r.x.head+' ('+nice(r.x.date)+'), shares '+r.c.slice(0,3).join(', '));l.style.display='block';
+   l.onclick=()=>{$('week').value=r.x.date;draw();$('n'+r.x.id).scrollIntoView({behavior:'smooth'})}});
+  add('button','Edit').onclick=()=>{edit=n.id;F.forEach(k=>$(k).value=n[k]);$('save').textContent='Update note';$('head').focus()};
+  const del=add('button','Delete');
+  del.onclick=async()=>{if(del.textContent==='Delete'){del.textContent='Click again to delete';return}
+   if(await store(notes.filter(x=>x.id!==n.id))){if(edit===n.id)reset();draw()}};
+  list.append(c);
+ }
+}
+function reset(){$('errors').textContent='';edit=null;['head','what','why','impact','way','facts'].forEach(k=>$(k).value='');$('save').textContent='Save note'}
+$('f').onsubmit=async e=>{
+ e.preventDefault();const n={id:edit||String(Date.now())};F.forEach(k=>n[k]=$(k).value.trim());
+ if(await store([...notes.filter(x=>x.id!==n.id),n])){$('week').value=n.date;reset();draw()}
+};
+$('week').onchange=draw;
+$('pdf').onclick=()=>print();
+$('backup').onclick=()=>{
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(notes)],{type:'application/json'}));
+ l.download='rbi-notes-backup-'+iso(new Date())+'.json';l.click();
+};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ try{
+  const inc=JSON.parse(await e.target.files[0].text()).filter(n=>n.id&&n.date&&n.paper&&n.head);
+  const m=new Map([...inc,...notes].map(n=>[n.id,n]));
+  if(await store([...m.values()])){$('msg').textContent='Backup restored';draw()}
+ }catch(x){$('msg').textContent='That file is not a notes backup.'}
+ e.target.value='';
+};
+let area=$('what');
+document.querySelectorAll('#f textarea').forEach(t=>{
+ t.onfocus=()=>area=t;
+ t.onkeydown=e=>{
+  const i=t.selectionStart,a=t.value.lastIndexOf('\n',i-1)+1,line=t.value.slice(i?a:0,i);
+  if(e.key===' '&&line==='-'){e.preventDefault();t.setRangeText('• ',i-1,i,'end')}
+  else if(e.key==='Enter'&&!e.shiftKey&&line.startsWith('• ')){e.preventDefault();
+   if(line==='• ')t.setRangeText('',i-2,i,'end');else t.setRangeText('\n• ',i,t.selectionEnd,'end')}
+ };
+});
+$('bul').onclick=()=>{
+ const i=area.selectionStart,a=i?area.value.lastIndexOf('\n',i-1)+1:0;
+ if(!area.value.startsWith('• ',a)){area.setRangeText('• ',a,a,'preserve');area.setSelectionRange(i+2,i+2)}
+ area.focus();
+};
+$('gram').onclick=async()=>{
+ const out=$('errors');out.textContent='Checking…';
+ const found=[];
+ try{
+  for(const k of ['head','what','why','impact','way','facts']){
+   const box=$(k),text=box.value;if(!text.trim())continue;
+   const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',body:new URLSearchParams({text,language:'en-GB'})});
+   if(!r.ok)throw new Error(r.status);
+   for(const m of (await r.json()).matches)found.push({box,m,bad:text.slice(m.offset,m.offset+m.length)});
+  }
+ }catch(e){out.textContent='Could not check. Connect to the internet and try again in a minute.';return}
+ out.textContent=found.length?'':'No mistakes found by the checker.';
+ for(const {box,m,bad} of found){
+  const card=document.createElement('p');
+  card.textContent='“'+bad+'”: '+m.message+' ';
+  m.replacements.slice(0,3).forEach(x=>{
+   const b=document.createElement('button');b.type='button';b.textContent='Use “'+x.value+'”';
+   b.onclick=()=>{
+    const near=[...box.value.matchAll(new RegExp(bad.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))].map(h=>h.index).sort((p,q)=>Math.abs(p-m.offset)-Math.abs(q-m.offset))[0];
+    if(near!==undefined)box.setRangeText(x.value,near,near+bad.length);
+    card.remove();
+   };
+   card.append(b);
+  });
+  out.append(card);
+ }
+};
+$('date').value=$('week').value=iso(new Date());draw();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+  let deferredPrompt=null;
+  const btn=document.getElementById('pwa-install-btn');
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    if(btn)btn.hidden=false;
+  });
+  if(btn){
+    btn.addEventListener('click',async()=>{
+      if(!deferredPrompt)return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice.catch(()=>{});
+      deferredPrompt=null;
+      btn.hidden=true;
+    });
+  }
+})();
+</script>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RBI Prep Hub — Notes & Queue</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RBI Prep Hub">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f5fb; --card:#fff; --ink:#17262b; --muted:#5a6872;
+  --line:#dcdfee; --green:#4f46e5; --teal:#0d9488; --amber:#b45309;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0f1220; --card:#1a1e31; --ink:#e4ecea; --muted:#9aa6b2;
+    --line:#303654; --green:#a5b4fc; --teal:#5eead4; --amber:#fbbf24;
+  }
+}
+
+/* Native-feeling PWA app shell */
+html,body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+.pwa-appbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.pwa-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--green)}
+.pwa-dot{width:10px;height:10px;border-radius:999px;background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.pwa-install{padding:6px 12px;border-radius:999px;font-size:12.5px;background:var(--green);border-color:var(--green);color:var(--card)}
+.pwa-install[hidden]{display:none}
+.pwa-bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--card) 95%,transparent);
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+.pwa-bnav a{
+  text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;
+}
+.pwa-bnav a.active{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+body{padding-bottom:76px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:28px 20px 48px}
+header{margin-bottom:28px}
+h1{font:800 32px/1.2 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;color:var(--green)}
+.sub{color:var(--muted);margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px}
+.card{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px;text-decoration:none;color:inherit;
+  transition:transform .12s ease,border-color .12s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--green)}
+.card h2{margin:0;font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.badge{
+  display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;
+  border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);
+}
+.badge.warn{color:var(--amber);border-color:var(--amber)}
+.badge.ok{color:var(--teal);border-color:var(--teal)}
+.cta{font-weight:700;color:var(--green);font-size:14.5px;margin-top:6px}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+}
+.panel h3{margin:0 0 8px;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+input{width:100%}
+button{cursor:pointer;font-weight:600}
+button.p{background:var(--green);border-color:var(--green);color:var(--card)}
+.grid-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.status{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="pwa-appbar">
+  <div class="pwa-brand"><span class="pwa-dot"></span><span>RBI Prep Hub</span></div>
+  <button id="pwa-install-btn" class="pwa-install" type="button" hidden>Install App</button>
+</header>
+<main>
+  <header>
+    <h1>RBI Prep Hub</h1>
+    <p class="sub">Central dashboard for your Daily Newspaper Notes and RBI Website Reading Notes — works on PC and phone via GitHub Pages + Secret Gist sync.</p>
+  </header>
+
+  <section class="grid">
+    <a class="card" href="newspaper.html">
+      <h2>Daily Newspaper Notes</h2>
+      <p>Your structured daily log for The Hindu, Mint, and other papers — with syllabus tagging, related notes, grammar check, and weekly PDF export.</p>
+      <div class="badge-row">
+        <span class="badge ok" id="np-count">0 notes cached</span>
+      </div>
+      <span class="cta">Open Newspaper Notes →</span>
+    </a>
+
+    <a class="card" href="rbi-notes.html">
+      <h2>RBI Website Notes</h2>
+      <p>Track speeches, press releases, bulletins, and Master Circulars. Capture quick stubs when busy and finish them later from the Reading Queue.</p>
+      <div class="badge-row">
+        <span class="badge ok" id="rbi-count">0 notes cached</span>
+        <span class="badge warn" id="rbi-queue">0 to read</span>
+      </div>
+      <span class="cta">Open RBI Website Notes →</span>
+    </a>
+  </section>
+
+  <section class="panel">
+    <h3>GitHub Secret Gist Sync (Option B — Shared Across PC &amp; Phone)</h3>
+    <p class="status" style="margin:0 0 8px">Enter your GitHub Personal Access Token (<code>gist</code> scope) and Secret Gist ID once on each device. Nothing is hardcoded into this page — settings stay only in this browser's <code>localStorage</code>.</p>
+    <div class="grid-fields">
+      <div>
+        <label for="gh-token">GitHub PAT (gist scope)</label>
+        <input id="gh-token" type="password" placeholder="ghp_... or github_pat_...">
+      </div>
+      <div>
+        <label for="gh-gist">Secret Gist ID (leave blank to auto-create)</label>
+        <input id="gh-gist" type="text" placeholder="e.g. a1b2c3d4e5f6...">
+      </div>
+    </div>
+    <div class="bar">
+      <button class="p" id="save-sync">Save Settings</button>
+      <button id="pull-all">Pull from Gist</button>
+      <button id="push-all">Push to Gist</button>
+      <span class="status" id="sync-status">Not synced yet.</span>
+    </div>
+  </section>
+</main>
+<nav class="pwa-bnav" aria-label="Primary">
+  <a href="index.html" class="active"><span>Hub</span></a>
+  <a href="rbi-notes.html"><span>RBI Notes</span></a>
+  <a href="newspaper.html"><span>Newspaper</span></a>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const SYNC_KEY='rbiHubSync';
+const NP_KEY='rbiNotes';
+const RBI_KEY='rbiWebsiteNotes';
+const GIST_FILE='rbi-prep-notes.json';
+
+function loadJSON(key,fallback){
+  try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}
+}
+function loadSync(){return loadJSON(SYNC_KEY,{token:'',gistId:'',lastSync:''})}
+function saveSync(s){localStorage.setItem(SYNC_KEY,JSON.stringify(s))}
+
+function refreshStats(){
+  const np=loadJSON(NP_KEY,[]);
+  const rbi=loadJSON(RBI_KEY,[]);
+  const queue=rbi.filter(n=>n.status==='To Read'||n.status==='Skimmed').length;
+  $('np-count').textContent=`${np.length} note${np.length===1?'':'s'} cached`;
+  $('rbi-count').textContent=`${rbi.length} note${rbi.length===1?'':'s'} cached`;
+  $('rbi-queue').textContent=`${queue} in queue`;
+  const s=loadSync();
+  $('gh-token').value=s.token||'';
+  $('gh-gist').value=s.gistId||'';
+  if(s.lastSync)$('sync-status').textContent='Last synced: '+new Date(s.lastSync).toLocaleString();
+}
+
+async function pullFromGist(){
+  const s=loadSync();
+  if(!s.token||!s.gistId){$('sync-status').textContent='Enter both PAT and Gist ID to pull.';return}
+  $('sync-status').textContent='Pulling…';
+  try{
+    const r=await fetch(`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`,{
+      headers:{Authorization:`Bearer ${s.token}`,Accept:'application/vnd.github+json'}
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    const file=data.files?.[GIST_FILE];
+    if(!file)throw new Error(GIST_FILE+' not found in Gist');
+    const payload=JSON.parse(file.content||'{}');
+    if(Array.isArray(payload.newspaper))localStorage.setItem(NP_KEY,JSON.stringify(payload.newspaper));
+    if(Array.isArray(payload.rbi))localStorage.setItem(RBI_KEY,JSON.stringify(payload.rbi));
+    s.lastSync=new Date().toISOString();
+    saveSync(s);
+    refreshStats();
+    $('sync-status').textContent='Pulled from Gist ('+new Date(s.lastSync).toLocaleTimeString()+')';
+  }catch(e){
+    $('sync-status').textContent='Pull failed: '+e.message;
+  }
+}
+
+async function pushToGist(){
+  const s=loadSync();
+  if(!s.token){$('sync-status').textContent='Enter a GitHub PAT first.';return}
+  const payload={
+    updatedAt:new Date().toISOString(),
+    newspaper:loadJSON(NP_KEY,[]),
+    rbi:loadJSON(RBI_KEY,[])
+  };
+  $('sync-status').textContent='Pushing…';
+  try{
+    const url=s.gistId
+      ?`https://api.github.com/gists/${encodeURIComponent(s.gistId)}`
+      :'https://api.github.com/gists';
+    const method=s.gistId?'PATCH':'POST';
+    const body={
+      description:'RBI Prep Hub — Newspaper & RBI Website Notes',
+      files:{[GIST_FILE]:{content:JSON.stringify(payload,null,2)}}
+    };
+    if(!s.gistId)body.public=false;
+    const r=await fetch(url,{
+      method,
+      headers:{
+        Authorization:`Bearer ${s.token}`,
+        Accept:'application/vnd.github+json',
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify(body)
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    s.gistId=data.id;
+    s.lastSync=new Date().toISOString();
+    saveSync(s);
+    refreshStats();
+    $('sync-status').textContent='Pushed to Gist ('+data.id.slice(0,8)+'…)';
+  }catch(e){
+    $('sync-status').textContent='Push failed: '+e.message;
+  }
+}
+
+$('save-sync').onclick=()=>{
+  const s=loadSync();
+  s.token=$('gh-token').value.trim();
+  s.gistId=$('gh-gist').value.trim();
+  saveSync(s);
+  $('sync-status').textContent='Settings saved in this browser.';
+};
+$('pull-all').onclick=pullFromGist;
+$('push-all').onclick=pushToGist;
+refreshStats();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+  let deferredPrompt=null;
+  const btn=document.getElementById('pwa-install-btn');
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    if(btn)btn.hidden=false;
+  });
+  if(btn){
+    btn.addEventListener('click',async()=>{
+      if(!deferredPrompt)return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice.catch(()=>{});
+      deferredPrompt=null;
+      btn.hidden=true;
+    });
+  }
+})();
+</script>
+</body>
+</html>
