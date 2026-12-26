@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RBI Prep Hub">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{color-scheme:light;--bg:#eef2f1;--card:#fff;--ink:#17262b;--line:#c5d1cf;--green:#10574f;--mint:#b4530a}
@@ -131,7 +132,7 @@ article{border-radius:14px}
   <a href="newspaper.html" class="active"><span>Newspaper</span></a>
 </nav>
 <script>
-const $=i=>document.getElementById(i),F=['date','paper','head','what','why','impact','way','facts'],KEY='rbiNotes',RBI_KEY='rbiWebsiteNotes',SYNC_KEY='rbiHubSync',GIST_FILE='rbi-prep-notes.json';
+const $=i=>document.getElementById(i),F=['date','paper','head','what','why','impact','way','facts'],KEY='rbiNotes',RBI_KEY='rbiNotesV4',SYNC_KEY='rbiHubV3Cfg',GIST_FILE='rbi-hub-v3-data.json';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const nice=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 let notes=[],edit=null,handle=null;

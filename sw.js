@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rbi-hub-v5-cache';
+const CACHE_NAME = 'rbi-hub-v6-cache';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const CORE_ASSETS = [
   './newspaper.html',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon.svg',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {
