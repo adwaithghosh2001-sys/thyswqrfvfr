@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RBI Developments &amp; Recall Studio</title>
+<title>RBI Notes</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1e3a8a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,171 +12,158 @@
 <meta name="apple-mobile-web-app-title" content="RBI Hub">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#eef2f7;--surface:#ffffff;--ink:#0f172a;--muted:#475569;--border:#cbd5e1;--primary:#1e3a8a;--accent:#0f766e;--warn:#b45309;--danger:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1120;--surface:#111827;--ink:#f1f5f9;--muted:#94a3b8;--border:#1e293b;--primary:#60a5fa;--accent:#2dd4bf;--warn:#fbbf24;--danger:#f87171}}
+:root{--bg:#eef2f7;--surface:#ffffff;--ink:#0f172a;--muted:#475569;--border:#cbd5e1;--primary:#1e3a8a;--accent:#0f766e;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1120;--surface:#111827;--ink:#f1f5f9;--muted:#94a3b8;--border:#1e293b;--primary:#60a5fa;--accent:#2dd4bf;--warn:#fbbf24}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}
 
 .appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
-padding:calc(10px + env(safe-area-inset-top)) 18px 10px;backdrop-filter:blur(12px);
-background:color-mix(in srgb,var(--surface) 88%,transparent);border-bottom:1px solid var(--border)}
+padding:calc(10px + env(safe-area-inset-top)) 16px 10px;backdrop-filter:blur(12px);
+background:color-mix(in srgb,var(--surface) 90%,transparent);border-bottom:1px solid var(--border)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em}
 .brand-badge{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900}
 .install-btn{border:0;border-radius:999px;padding:6px 13px;font-weight:700;font-size:12.5px;background:var(--primary);color:#fff;cursor:pointer}
 .install-btn[hidden]{display:none}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);
-padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 94%,transparent);
+padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 95%,transparent);
 backdrop-filter:blur(14px);border-top:1px solid var(--border)}
 .bnav a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;text-align:center;padding:7px 4px;border-radius:10px}
 .bnav a.active{color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent)}
 body{padding-bottom:84px}
 
-main{max-width:1160px;margin:auto;padding:20px 18px}
-.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-h1{margin:0;font-size:26px;letter-spacing:-.02em}
-.sub{margin:2px 0 0;color:var(--muted);font-size:13.5px}
-.layout{display:grid;grid-template-columns:minmax(310px,380px) 1fr;gap:20px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.panel,.entry{background:var(--surface);border:1px solid var(--border);border-radius:16px}
-.panel{padding:18px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-input,textarea,select,button{font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:9px 11px}
-input,textarea,form select{width:100%;margin-bottom:9px}
-textarea{resize:vertical}
-button{cursor:pointer;font-weight:700}
+main{max-width:1040px;margin:auto;padding:16px 14px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:22px;letter-spacing:-.02em}
+.actions-top{display:flex;gap:6px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+button{cursor:pointer;font-weight:700;padding:8px 12px}
 button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
 button.accent{background:var(--accent);border-color:var(--accent);color:#fff}
 button.ghost{background:transparent}
-button.sm{padding:5px 10px;font-size:12.5px}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;padding:6px 12px;border-radius:9px;font-size:13px}
-.seg button.active{background:var(--primary);color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
-.kpi .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
-.kpi .val{font-size:22px;font-weight:800;margin-top:2px}
-.entry{padding:16px 18px;margin-bottom:12px;border-left:5px solid var(--primary)}
-.entry.queued{border-left-color:var(--warn)}
-.entry.mastered{border-left-color:var(--accent)}
+button.sm{padding:6px 10px;font-size:12.5px}
+
+/* Mobile-first tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:transparent;padding:8px 6px;border-radius:10px;font-size:12.5px;white-space:nowrap}
+.tabs button.active{background:var(--primary);color:#fff}
+
+/* Compact composer drawer/card on mobile */
+.composer-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:12px}
+.composer{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
+.composer[hidden]{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+input,select,textarea{width:100%;padding:9px 11px;margin-bottom:8px}
+textarea{resize:vertical}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.stat .v{font-size:19px;font-weight:800;margin-top:2px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters input{flex:1;min-width:160px;margin:0}
+.filters select,.filters input[type="week"],.filters input[type="month"]{width:auto;margin:0}
+
+.pending-banner{background:color-mix(in srgb,var(--warn) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 45%,var(--border));border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.pending-banner h2{margin:0 0 8px;font-size:14px;color:var(--warn)}
+.pending-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px dashed color-mix(in srgb,var(--warn) 30%,transparent);font-size:13.5px}
+.pending-item:first-of-type{border-top:0;padding-top:0}
+
+.card{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card.reading{border-left-color:var(--warn)}
+.card.completed{border-left-color:var(--accent)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
-.badge{padding:2px 9px;border-radius:999px;font-weight:700;border:1px solid var(--border);background:var(--bg)}
-.badge.queued{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
-.badge.mastered{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
-.entry h3{margin:8px 0 6px;font-size:18px}
-.sec-lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800;margin:10px 0 3px}
-.entry p,.points{margin:0;white-space:pre-wrap;font-size:14.5px}
-.recall-box{margin-top:10px;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,var(--bg));border:1px dashed color-mix(in srgb,var(--primary) 40%,var(--border))}
-.recall-box.hidden-ans .ans{filter:blur(6px);user-select:none}
-.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.msg{font-size:12.5px;color:var(--muted)}
+.pill{padding:2px 8px;border-radius:999px;font-weight:700;border:1px solid var(--border);background:var(--bg)}
+.pill.reading{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.pill.completed{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.card h3{margin:8px 0 6px;font-size:17px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800;margin:8px 0 2px}
+.card p,.pts{margin:0;white-space:pre-wrap;font-size:14px}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+
+@media(min-width:920px){
+  .composer-toggle{display:none}
+  .composer{display:block!important}
+  .desk{display:grid;grid-template-columns:350px 1fr;gap:18px;align-items:start}
+  .desk .composer{position:sticky;top:68px}
+}
 @media print{
-  .appbar,.bnav,.layout>form,.toolbar,.seg,.actions,.head-row .toolbar{display:none!important}
-  .layout{display:block}.entry{break-inside:avoid}
+  .appbar,.bnav,.tabs,.composer-toggle,.composer,.filters,.card-actions,.actions-top,.pending-banner{display:none!important}
+  .desk{display:block}.card{break-inside:avoid}
 }
 </style>
 </head>
 <body>
 <header class="appbar">
-  <div class="brand"><span class="brand-badge">RBI</span><span>RBI Developments Studio</span></div>
+  <div class="brand"><span class="brand-badge">RBI</span><span>RBI Notes</span></div>
   <button id="install-btn" class="install-btn" type="button" hidden>Install App</button>
 </header>
 <main>
-  <div class="head-row">
+  <div class="top-bar">
+    <h1>RBI Notes</h1>
+    <div class="actions-top">
+      <button id="exp" class="sm ghost" type="button">Export</button>
+      <button id="imp" class="sm ghost" type="button">Import</button>
+      <input id="imp-file" type="file" accept=".json" hidden>
+      <button id="pdf" class="sm primary" type="button">PDF</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="active" data-tab="reading" type="button">Reading</button>
+    <button data-tab="weekly" type="button">Weekly</button>
+    <button data-tab="monthly" type="button">Monthly</button>
+    <button data-tab="completed" type="button">Completed</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Reading</div><div class="v" id="s-reading" style="color:var(--warn)">0</div></div>
+    <div class="stat"><div class="k">This Week</div><div class="v" id="s-week">0</div></div>
+    <div class="stat"><div class="k">Completed</div><div class="v" id="s-done" style="color:var(--accent)">0</div></div>
+  </div>
+
+  <div class="desk">
     <div>
-      <h1>RBI Developments &amp; Recall Studio</h1>
-      <p class="sub">Built for understanding RBI updates and revising weekly or monthly — no URL clutter.</p>
+      <button class="composer-toggle" id="toggle-form" type="button">
+        <span style="font-weight:800">+ Add RBI Note</span>
+        <span id="toggle-icon">Show</span>
+      </button>
+      <form class="composer" id="f" hidden>
+        <div class="row2">
+          <div><label for="date">Date</label><input type="date" id="date" required></div>
+          <div><label for="status">Status</label>
+            <select id="status">
+              <option value="Reading">Reading (deferred / big)</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <label for="heading">Heading</label>
+        <input id="heading" required placeholder="e.g., Monetary Policy Statement / Circular">
+        <label for="summary">Summary</label>
+        <textarea id="summary" rows="3" placeholder="Short takeaway"></textarea>
+        <label for="points">Major Points</label>
+        <textarea id="points" rows="5" placeholder="• Key rules, thresholds, ratios&#10;• Impact on banks/markets"></textarea>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="primary" id="save" type="submit">Save Note</button>
+          <button class="ghost sm" id="cancel" type="button" hidden>Cancel</button>
+          <span id="msg" style="font-size:12.5px;color:var(--muted)"></span>
+        </div>
+      </form>
     </div>
-    <div class="toolbar" style="margin:0">
-      <button id="export-json" class="sm ghost" type="button">Export JSON</button>
-      <button id="import-json" class="sm ghost" type="button">Import JSON</button>
-      <input id="import-file" type="file" accept=".json" hidden>
-      <button id="print-btn" class="sm primary" type="button">Print / PDF</button>
-    </div>
-  </div>
-
-  <div class="kpis">
-    <div class="kpi"><div class="lbl">Logged Updates</div><div class="val" id="k-total">0</div></div>
-    <div class="kpi"><div class="lbl">Due for Recall</div><div class="val" id="k-due" style="color:var(--warn)">0</div></div>
-    <div class="kpi"><div class="lbl">Mastered</div><div class="val" id="k-done" style="color:var(--accent)">0</div></div>
-  </div>
-
-  <div class="layout">
-    <form class="panel" id="f">
-      <div class="row2">
-        <div><label for="date">Date</label><input type="date" id="date" required></div>
-        <div><label for="category">Category</label>
-          <select id="category">
-            <option>Monetary Policy &amp; MPC</option>
-            <option>Banking Regulation</option>
-            <option>Master Circular (Deferred)</option>
-            <option>Speech / Governor</option>
-            <option>Financial Stability / FSR</option>
-            <option>Payments &amp; Fintech</option>
-            <option>External Sector &amp; Forex</option>
-          </select>
-        </div>
-      </div>
-      <div class="row2">
-        <div><label for="stage">Status</label>
-          <select id="stage">
-            <option value="Queued">Queued (Read Later)</option>
-            <option value="In Review">In Review</option>
-            <option value="Mastered">Mastered</option>
-          </select>
-        </div>
-        <div><label for="cadence">Revision Cadence</label>
-          <select id="cadence">
-            <option value="7">Weekly (7 days)</option>
-            <option value="30">Monthly (30 days)</option>
-            <option value="14">Fortnightly (14 days)</option>
-          </select>
-        </div>
-      </div>
-
-      <label for="heading">Heading</label>
-      <input id="heading" required placeholder="e.g., Master Circular on Income Recognition &amp; Asset Classification">
-
-      <label for="summary">Summary (plain-English takeaway)</label>
-      <textarea id="summary" rows="3" placeholder="What changed in 2–3 lines?"></textarea>
-
-      <label for="points">Major Points (one per line or bullets)</label>
-      <textarea id="points" rows="5" placeholder="• Key rule / threshold / ratio&#10;• Who is affected (banks, NBFCs, borrowers)&#10;• Effective date / carve-outs"></textarea>
-
-      <label for="recallPrompt">Active Recall Question (for weekly/monthly revision)</label>
-      <input id="recallPrompt" placeholder="e.g., Name 3 triggers for SMA-2 and the core RBI rationale.">
-
-      <div class="toolbar" style="margin-bottom:0">
-        <button class="primary" id="save" type="submit">Save Development</button>
-        <button class="ghost sm" id="cancel" type="button" hidden>Cancel</button>
-        <span class="msg" id="msg"></span>
-      </div>
-    </form>
 
     <section>
-      <div class="toolbar">
-        <div class="seg" role="tablist">
-          <button class="active" data-mode="recall" type="button">Recall Deck</button>
-          <button data-mode="weekly" type="button">Weekly Digest</button>
-          <button data-mode="monthly" type="button">Monthly Digest</button>
-          <button data-mode="all" type="button">All</button>
-        </div>
-        <button class="sm accent" id="toggle-blur" type="button">Hide / Reveal Answers</button>
+      <div class="filters">
+        <input id="q" placeholder="Search heading, summary, points…">
+        <input type="week" id="weekPick" style="display:none">
+        <input type="month" id="monthPick" style="display:none">
       </div>
 
-      <div class="toolbar">
-        <input id="q" placeholder="Search heading, summary, major points…" style="flex:1;min-width:180px;margin:0">
-        <select id="catFilter" style="width:auto;margin:0">
-          <option value="">All categories</option>
-          <option>Monetary Policy &amp; MPC</option>
-          <option>Banking Regulation</option>
-          <option>Master Circular (Deferred)</option>
-          <option>Speech / Governor</option>
-          <option>Financial Stability / FSR</option>
-          <option>Payments &amp; Fintech</option>
-          <option>External Sector &amp; Forex</option>
-        </select>
-        <input type="month" id="monthPick" style="width:auto;margin:0">
+      <div class="pending-banner" id="pending-box" hidden>
+        <h2>Weekly Pending (Reading — too big / moved for later)</h2>
+        <div id="pending-list"></div>
       </div>
 
       <div id="list"></div>
@@ -185,140 +172,193 @@ button.sm{padding:5px 10px;font-size:12.5px}
 </main>
 <nav class="bnav">
   <a href="index.html">Hub</a>
-  <a href="rbi-notes.html" class="active">RBI Studio</a>
+  <a href="rbi-notes.html" class="active">RBI Notes</a>
   <a href="newspaper.html">Newspaper</a>
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const KEY='rbiDevNotesV3';
-const FIELDS=['date','category','stage','cadence','heading','summary','points','recallPrompt'];
+const KEY='rbiNotesV4';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const addDays=(isoStr,days)=>{const d=new Date(isoStr+'T00:00');d.setDate(d.getDate()+Number(days||7));return iso(d);};
 const nice=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
 
-let notes=[],mode='recall',blurAnswers=true,editId=null;
+function weekBounds(weekVal){
+  let d;
+  if(weekVal && /^\d{4}-W\d{2}$/.test(weekVal)){
+    const [y,w]=weekVal.split('-W').map(Number);
+    const jan4=new Date(y,0,4);
+    const day=(jan4.getDay()||7)-1;
+    d=new Date(y,0,4-day+(w-1)*7);
+  }else{
+    d=new Date();
+    d.setDate(d.getDate()-((d.getDay()+6)%7));
+  }
+  const start=iso(d);
+  const endD=new Date(d);endD.setDate(d.getDate()+6);
+  return [start,iso(endD)];
+}
+function currentIsoWeek(d=new Date()){
+  const dt=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const dayNum=dt.getUTCDay()||7;
+  dt.setUTCDate(dt.getUTCDate()+4-dayNum);
+  const yearStart=new Date(Date.UTC(dt.getUTCFullYear(),0,1));
+  const weekNo=Math.ceil((((dt-yearStart)/86400000)+1)/7);
+  return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2,'0')}`;
+}
+
+let notes=[],tab='reading',editId=null;
 try{notes=JSON.parse(localStorage.getItem(KEY))||[];}catch{notes=[];}
-const persist=()=>localStorage.setItem(KEY,JSON.stringify(notes));
+const saveStore=()=>localStorage.setItem(KEY,JSON.stringify(notes));
 
 function render(){
-  const today=iso(new Date());
-  const dueList=notes.filter(n=>n.stage!=='Mastered'||(n.nextReview&&n.nextReview<=today));
-  const doneList=notes.filter(n=>n.stage==='Mastered');
-  $('k-total').textContent=notes.length;
-  $('k-due').textContent=dueList.length;
-  $('k-done').textContent=doneList.length;
-
   const q=($('q').value||'').trim().toLowerCase();
-  const cf=$('catFilter').value;
-  const mp=$('monthPick').value||today.slice(0,7);
+  const [wStart,wEnd]=weekBounds($('weekPick').value);
+  const mVal=$('monthPick').value||iso(new Date()).slice(0,7);
 
-  let items=notes.slice();
-  if(mode==='recall')items=dueList.slice().sort((a,b)=>(a.nextReview||'9999').localeCompare(b.nextReview||'9999'));
-  else if(mode==='weekly'){const cut=addDays(today,-7);items=items.filter(n=>n.date>=cut).sort((a,b)=>b.date.localeCompare(a.date));}
-  else if(mode==='monthly')items=items.filter(n=>n.date.startsWith(mp)).sort((a,b)=>b.date.localeCompare(a.date));
-  else items.sort((a,b)=>b.date.localeCompare(a.date));
+  const readingAll=notes.filter(n=>n.status==='Reading');
+  const completedAll=notes.filter(n=>n.status==='Completed');
+  const weekAll=notes.filter(n=>n.date>=wStart&&n.date<=wEnd);
 
-  if(cf)items=items.filter(n=>n.category===cf);
-  if(q)items=items.filter(n=>[n.heading,n.summary,n.points,n.category].join(' ').toLowerCase().includes(q));
+  $('s-reading').textContent=readingAll.length;
+  $('s-week').textContent=weekAll.length;
+  $('s-done').textContent=completedAll.length;
 
-  const host=$('list');host.textContent='';
+  $('weekPick').style.display=tab==='weekly'?'inline-block':'none';
+  $('monthPick').style.display=tab==='monthly'?'inline-block':'none';
+
+  // Weekly pending list: all Reading notes (deferred/big items)
+  const pBox=$('pending-box'),pList=$('pending-list');
+  if(tab==='weekly' && readingAll.length){
+    pBox.hidden=false;pList.textContent='';
+    for(const n of readingAll){
+      const row=document.createElement('div');row.className='pending-item';
+      const span=document.createElement('span');span.textContent=`${n.heading} (${nice(n.date)})`;
+      const btn=document.createElement('button');btn.className='sm accent';btn.textContent='Complete';
+      btn.onclick=()=>setStatus(n.id,'Completed');
+      row.append(span,btn);pList.append(row);
+    }
+  }else{
+    pBox.hidden=true;
+  }
+
+  let items=[];
+  if(tab==='reading')items=readingAll;
+  else if(tab==='weekly')items=weekAll;
+  else if(tab==='monthly')items=notes.filter(n=>n.date.startsWith(mVal));
+  else items=completedAll;
+
+  items=items.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  if(q)items=items.filter(n=>[n.heading,n.summary,n.points].join(' ').toLowerCase().includes(q));
+
+  const list=$('list');list.textContent='';
   if(!items.length){
-    const p=document.createElement('p');p.className='sub';
-    p.textContent=mode==='recall'?'No items due for recall right now. Log a Master Circular as Queued or switch to Monthly Digest.':'No entries match this filter.';
-    host.append(p);return;
+    const p=document.createElement('p');p.className='empty';
+    p.textContent=tab==='reading'?'No notes in Reading right now.'
+      :tab==='weekly'?`No notes logged for ${nice(wStart)} – ${nice(wEnd)}.`
+      :tab==='monthly'?`No notes logged for ${mVal}.`
+      :'No completed notes yet.';
+    list.append(p);return;
   }
 
   for(const n of items){
-    const art=document.createElement('article');
-    art.className='entry '+(n.stage==='Mastered'?'mastered':n.stage==='Queued'?'queued':'');
+    const card=document.createElement('article');
+    card.className='card '+(n.status==='Completed'?'completed':'reading');
 
     const meta=document.createElement('div');meta.className='meta';
-    const b1=document.createElement('span');b1.className='badge '+(n.stage==='Mastered'?'mastered':n.stage==='Queued'?'queued':'');b1.textContent=n.stage;
-    const b2=document.createElement('span');b2.className='badge';b2.textContent=n.category;
-    const dt=document.createElement('span');dt.textContent=`Logged ${nice(n.date)} • Next recall: ${nice(n.nextReview||addDays(n.date,n.cadence))} • Reviews: ${n.reviews||0}`;
-    meta.append(b1,b2,dt);art.append(meta);
+    const pill=document.createElement('span');
+    pill.className='pill '+(n.status==='Completed'?'completed':'reading');
+    pill.textContent=n.status;
+    const dt=document.createElement('span');dt.textContent=nice(n.date);
+    meta.append(pill,dt);card.append(meta);
 
-    const h=document.createElement('h3');h.textContent=n.heading;art.append(h);
+    const h=document.createElement('h3');h.textContent=n.heading;card.append(h);
 
     if(n.summary){
-      const l=document.createElement('div');l.className='sec-lbl';l.textContent='Summary';
-      const p=document.createElement('p');p.textContent=n.summary;
-      art.append(l,p);
+      const l=document.createElement('div');l.className='lbl';l.textContent='Summary';
+      const p=document.createElement('p');p.textContent=n.summary;card.append(l,p);
     }
     if(n.points){
-      const l=document.createElement('div');l.className='sec-lbl';l.textContent='Major Points';
-      const box=document.createElement('div');box.className='points';box.textContent=n.points;
-      art.append(l,box);
+      const l=document.createElement('div');l.className='lbl';l.textContent='Major Points';
+      const d=document.createElement('div');d.className='pts';d.textContent=n.points;card.append(l,d);
     }
 
-    const rb=document.createElement('div');rb.className='recall-box'+(blurAnswers?' hidden-ans':'');
-    const rq=document.createElement('div');rq.className='sec-lbl';rq.style.marginTop='0';
-    rq.textContent='Recall Check: '+(n.recallPrompt||'Summarize the core rule & major points from memory.');
-    const ans=document.createElement('div');ans.className='ans';
-    ans.textContent=(n.summary?n.summary+' — ':'')+(n.points||'');
-    rb.append(rq,ans);art.append(rb);
-
-    const acts=document.createElement('div');acts.className='actions';
-    const rWeek=document.createElement('button');rWeek.className='sm accent';rWeek.textContent='Recalled (+7d)';
-    rWeek.onclick=()=>markRecall(n.id,7,'In Review');
-    const rMonth=document.createElement('button');rMonth.className='sm';rMonth.textContent='Strong (+30d)';
-    rMonth.onclick=()=>markRecall(n.id,30,'Mastered');
-    const rAgain=document.createElement('button');rAgain.className='sm';rAgain.textContent='Needs Revision (+2d)';
-    rAgain.onclick=()=>markRecall(n.id,2,'Queued');
+    const acts=document.createElement('div');acts.className='card-actions';
+    if(n.status!=='Completed'){
+      const done=document.createElement('button');done.className='sm accent';done.textContent='Mark Completed';
+      done.onclick=()=>setStatus(n.id,'Completed');acts.append(done);
+    }else{
+      const re=document.createElement('button');re.className='sm ghost';re.textContent='Move to Reading';
+      re.onclick=()=>setStatus(n.id,'Reading');acts.append(re);
+    }
     const ed=document.createElement('button');ed.className='sm ghost';ed.textContent='Edit';
-    ed.onclick=()=>{editId=n.id;FIELDS.forEach(k=>$(k).value=n[k]||'');$('save').textContent='Update Entry';$('cancel').hidden=false;$('heading').focus();};
+    ed.onclick=()=>{
+      editId=n.id;
+      $('date').value=n.date;$('status').value=n.status;$('heading').value=n.heading;
+      $('summary').value=n.summary||'';$('points').value=n.points||'';
+      $('save').textContent='Update Note';$('cancel').hidden=false;
+      $('f').hidden=false;$('toggle-icon').textContent='Hide';$('heading').focus();
+    };
     const del=document.createElement('button');del.className='sm ghost';del.textContent='Delete';
-    del.onclick=()=>{if(del.textContent==='Delete'){del.textContent='Confirm delete';return;}notes=notes.filter(x=>x.id!==n.id);persist();if(editId===n.id)resetForm();render();};
-    acts.append(rWeek,rMonth,rAgain,ed,del);art.append(acts);
-    host.append(art);
+    del.onclick=()=>{
+      if(del.textContent==='Delete'){del.textContent='Confirm';return;}
+      notes=notes.filter(x=>x.id!==n.id);saveStore();if(editId===n.id)resetForm();render();
+    };
+    acts.append(ed,del);card.append(acts);
+    list.append(card);
   }
 }
 
-function markRecall(id,days,stage){
-  const today=iso(new Date());
-  notes=notes.map(n=>n.id===id?{...n,stage,cadence:String(days),nextReview:addDays(today,days),reviews:(n.reviews||0)+1}:n);
-  persist();$('msg').textContent=`Scheduled in ${days} days`;render();
+function setStatus(id,status){
+  notes=notes.map(n=>n.id===id?{...n,status}:n);
+  saveStore();render();
 }
-
 function resetForm(){
-  editId=null;$('heading').value='';$('summary').value='';$('points').value='';$('recallPrompt').value='';
-  $('stage').value='Queued';$('save').textContent='Save Development';$('cancel').hidden=true;
+  editId=null;$('heading').value='';$('summary').value='';$('points').value='';
+  $('status').value='Reading';$('save').textContent='Save Note';$('cancel').hidden=true;
 }
 
+$('toggle-form').onclick=()=>{
+  const next=!$('f').hidden;$('f').hidden=next;$('toggle-icon').textContent=next?'Show':'Hide';
+};
 $('f').onsubmit=e=>{
   e.preventDefault();
-  const item={id:editId||String(Date.now()),reviews:0};
-  FIELDS.forEach(k=>item[k]=$(k).value.trim());
-  const prev=notes.find(x=>x.id===item.id);
-  if(prev)item.reviews=prev.reviews||0;
-  item.nextReview=addDays(item.date,item.cadence);
+  const item={
+    id:editId||String(Date.now()),
+    date:$('date').value,
+    status:$('status').value,
+    heading:$('heading').value.trim(),
+    summary:$('summary').value.trim(),
+    points:$('points').value.trim()
+  };
   notes=[...notes.filter(x=>x.id!==item.id),item];
-  persist();$('msg').textContent=editId?'Updated':'Saved';resetForm();render();
+  saveStore();$('msg').textContent=editId?'Updated':'Saved';resetForm();render();
 };
 $('cancel').onclick=resetForm;
 
-document.querySelectorAll('.seg button').forEach(b=>{
-  b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;render();};
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');tab=b.dataset.tab;render();
+  };
 });
-$('toggle-blur').onclick=()=>{blurAnswers=!blurAnswers;render();};
-$('q').oninput=render;$('catFilter').onchange=render;$('monthPick').onchange=render;$('print-btn').onclick=()=>print();
+$('q').oninput=render;$('weekPick').onchange=render;$('monthPick').onchange=render;$('pdf').onclick=()=>print();
 
-$('export-json').onclick=()=>{
+$('exp').onclick=()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));
-  a.download='rbi-developments-'+iso(new Date())+'.json';a.click();
+  a.download='rbi-notes-'+iso(new Date())+'.json';a.click();
 };
-$('import-json').onclick=()=>$('import-file').click();
-$('import-file').onchange=async e=>{
+$('imp').onclick=()=>$('imp-file').click();
+$('imp-file').onchange=async e=>{
   try{
     const inc=JSON.parse(await e.target.files[0].text()).filter(n=>n.id&&n.heading&&n.date);
     notes=[...new Map([...notes,...inc].map(n=>[n.id,n])).values()];
-    persist();$('msg').textContent=`Imported ${inc.length} entries`;render();
+    saveStore();$('msg').textContent=`Imported ${inc.length}`;render();
   }catch{$('msg').textContent='Invalid JSON';}
   e.target.value='';
 };
 
 $('date').value=iso(new Date());
+$('weekPick').value=currentIsoWeek();
 $('monthPick').value=iso(new Date()).slice(0,7);
 render();
 </script>
