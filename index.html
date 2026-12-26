@@ -64,17 +64,17 @@ button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
 <main>
   <div class="hero">
     <h1>RBI Grade B Study Hub</h1>
-    <p>Separate workflows for institutional developments (weekly/monthly recall) and daily newspaper notes, synced via Secret Gist.</p>
+    <p>Separate workflows for institutional developments (weekly/monthly notes) and daily newspaper notes, synced via Secret Gist.</p>
   </div>
   <section class="cards">
     <a class="card" href="rbi-notes.html">
-      <h2>RBI Developments &amp; Recall Studio</h2>
-      <p>Learn latest RBI policies, speeches, and Master Circulars — then revise with <strong>Weekly / Monthly Recall</strong> and active-recall hide/reveal cards.</p>
+      <h2>RBI Notes</h2>
+      <p>Track latest RBI updates with <strong>Reading</strong>, <strong>Pending</strong>, and <strong>Completed</strong> statuses, plus Weekly and Monthly tabs.</p>
       <div class="pills">
         <span class="pill accent" id="rbi-total">0 entries</span>
-        <span class="pill warn" id="rbi-due">0 due for recall</span>
+        <span class="pill warn" id="rbi-pending">0 pending</span>
       </div>
-      <span class="go">Open RBI Studio →</span>
+      <span class="go">Open RBI Notes →</span>
     </a>
     <a class="card" href="newspaper.html">
       <h2>Daily Newspaper Notes</h2>
@@ -102,20 +102,19 @@ button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
 </main>
 <nav class="bnav">
   <a href="index.html" class="active">Hub</a>
-  <a href="rbi-notes.html">RBI Studio</a>
+  <a href="rbi-notes.html">RBI Notes</a>
   <a href="newspaper.html">Newspaper</a>
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const CFG_KEY='rbiHubV3Cfg',RBI_KEY='rbiDevNotesV3',NP_KEY='rbiNotes',FILE='rbi-hub-v3-data.json';
+const CFG_KEY='rbiHubV3Cfg',RBI_KEY='rbiNotesV4',NP_KEY='rbiNotes',FILE='rbi-hub-v3-data.json';
 const readJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?d:v;}catch{return d;}};
 const getCfg=()=>readJ(CFG_KEY,{token:'',gistId:'',lastSync:''});
 function refresh(){
   const rbi=readJ(RBI_KEY,[]),np=readJ(NP_KEY,[]);
-  const now=new Date().toISOString().slice(0,10);
-  const due=rbi.filter(n=>n.stage!=='Mastered'||(n.nextReview&&n.nextReview<=now)).length;
+  const pending=rbi.filter(n=>n.status==='Pending').length;
   $('rbi-total').textContent=`${rbi.length} entries`;
-  $('rbi-due').textContent=`${due} due for recall`;
+  $('rbi-pending').textContent=`${pending} pending`;
   $('np-total').textContent=`${np.length} notes`;
   const c=getCfg();$('tok').value=c.token||'';$('gid').value=c.gistId||'';
   if(c.lastSync)$('st').textContent='Last synced: '+new Date(c.lastSync).toLocaleString();
@@ -144,7 +143,7 @@ $('push').onclick=async()=>{
     const r=await fetch(url,{
       method:c.gistId?'PATCH':'POST',
       headers:{Authorization:`Bearer ${c.token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},
-      body:JSON.stringify({description:'RBI Prep Hub v3 Notes',public:false,files:{[FILE]:{content:JSON.stringify(payload,null,2)}}})
+      body:JSON.stringify({description:'RBI Prep Hub v5 Notes',public:false,files:{[FILE]:{content:JSON.stringify(payload,null,2)}}})
     });
     if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();c.gistId=j.id;c.lastSync=new Date().toISOString();localStorage.setItem(CFG_KEY,JSON.stringify(c));
